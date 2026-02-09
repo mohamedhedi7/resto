@@ -1,0 +1,26 @@
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Type</th>
+      <th scope="col">Chef</th>
+      <th scope="col">Price</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let elt of t">
+      <th scope="row">{{elt._id}}</th>
+      <td>{{elt.name}}</td>
+      <td>{{elt.categorie}}</td>
+      <td>{{elt.chefId.name}} : {{elt.chefId.experience}}</td>
+      <td>{{elt.price}} dt</td>
+      <td>
+        <button class="btn btn-success mr-2" (click)="goToInfo(elt._id)">Info</button>
+        <button class="btn btn-primary mr-2" (click)="goToEdit(elt._id)">Edit Menu</button> 
+        <button class="btn btn-danger" (click)="deleteMenu(elt._id)">Delete Menu</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

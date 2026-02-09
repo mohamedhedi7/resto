@@ -1,0 +1,86 @@
+<!-- breadcrumb start-->
+<section class="breadcrumb breadcrumb_bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb_iner text-center">
+                    <div class="breadcrumb_iner_item">
+                        <h2>Edit Menu</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- breadcrumb start-->
+
+<!-- ================ contact section start ================= -->
+<section class="contact-section section_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <form #menuForm="ngForm" (ngSubmit)="editMenu()" class="form-contact contact_form"
+                    action="contact_process.php" method="post" id="contactForm" novalidate="novalidate">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <input class="form-control" [(ngModel)]="obj.name" name="name" type="text"
+                                    placeholder='Name'>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <input class="form-control" [(ngModel)]="obj.price" name="price" type="number"
+                                    placeholder='Price'>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 form-group">
+                            <select class="form-control"  [(ngModel)]="obj.categorie" name="categorie">
+                                <option >Breakfast</option>
+                                <option >Lunch</option>
+                                <option >Dinner</option>
+                                <option >Snacks</option>
+                                <option >Special</option>
+                            </select>
+                        </div>
+                        <br><br>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <textarea class="form-control w-100" [(ngModel)]="obj.desc" name="desc" cols="30"
+                                    rows="9" placeholder='Description'></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group mt-3">
+                        <button type="submit" class="button button-contactForm btn_4">Edit Menu</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-4">
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-home"></i></span>
+                    <div class="media-body">
+                        <h3>Buttonwood, California.</h3>
+                        <p>Rosemead, CA 91770</p>
+                    </div>
+                </div>
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-tablet"></i></span>
+                    <div class="media-body">
+                        <h3>00 (440) 9865 562</h3>
+                        <p>Mon to Fri 9am to 6pm</p>
+                    </div>
+                </div>
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-email"></i></span>
+                    <div class="media-body">
+                        <h3>support"&#64;"colorlib.com</h3>
+                        <p>Send us your query anytime!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ================ contact section end ================= -->

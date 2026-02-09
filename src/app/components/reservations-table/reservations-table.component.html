@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <h2>Gestion des Réservations</h2>
+
+  <div *ngIf="allReservations.length === 0" class="alert alert-info">
+    Aucune réservation pour le moment
+  </div>
+
+  <table class="table table-striped" *ngIf="allReservations.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Email</th>
+        <th>Date</th>
+        <th>Heure</th>
+        <th>Personnes</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let reservation of allReservations">
+        <td>{{ reservation._id }}</td>
+        <td>{{ reservation.userId.firstName }} {{ reservation.userId.lastName }}</td>
+        <td>{{ reservation.userId.email }}</td>
+        <td>{{ reservation.dateTime | date:'dd/MM/yyyy' }}</td>
+        <td>
+          {{ reservation.dateTime | date:'HH:mm' }} - 
+          {{ reservation.dateTime + 2*60*60*1000 | date:'HH:mm' }}
+        </td>
+        <td>{{ reservation.nbPersonne }}</td>
+        <td>{{ reservation.desc }}</td>
+        <td>
+          <button 
+            class="btn btn-primary btn-sm me-2" 
+            (click)="goToEdit(reservation._id)">
+            Modifier
+          </button>
+          <button 
+            class="btn btn-danger btn-sm" 
+            (click)="deleteReservation(reservation._id)">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

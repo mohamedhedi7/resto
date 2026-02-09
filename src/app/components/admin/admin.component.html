@@ -1,0 +1,44 @@
+<section class="breadcrumb breadcrumb_bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb_iner text-center">
+                    <div class="breadcrumb_iner_item">
+                        <h2>{{title | titlecase}}</h2>
+                        <p>Home <span>-</span> {{ date | date:'longDate'}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="chefs_part blog_item_section section_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <nav>
+                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                        <a class="nav-item nav-link active" id="nav-home-tab" data-toggle="tab" href="#nav-home"
+                            role="tab" aria-controls="nav-home" aria-selected="true">Menu</a>
+                        <a class="nav-item nav-link" id="nav-profile-tab" data-toggle="tab" href="#nav-profile"
+                            role="tab" aria-controls="nav-profile" aria-selected="false">Chefs</a>
+                        <a class="nav-item nav-link" id="nav-res-tab" data-toggle="tab" href="#nav-res"
+                            role="tab" aria-controls="nav-res" aria-selected="false">Reservations</a>
+                    </div>
+                </nav>  
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                        <app-menus-table></app-menus-table>
+                    </div>
+                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                        <app-chef-table></app-chef-table>
+                    </div>
+                    <div class="tab-pane fade" id="nav-res" role="tabpanel" aria-labelledby="nav-res-tab">
+                        <app-reservations-table></app-reservations-table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

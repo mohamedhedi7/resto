@@ -1,0 +1,104 @@
+<!-- breadcrumb start-->
+<section class="breadcrumb breadcrumb_bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="breadcrumb_iner text-center">
+          <div class="breadcrumb_iner_item">
+            <h2>Sign Up</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- breadcrumb start-->
+
+<!-- ================ contact section start ================= -->
+<section class="contact-section section_padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <form class="form-contact contact_form" action="contact_process.php" method="post" id="contactForm"
+          novalidate="novalidate" [formGroup]="signupForm">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="form-group">
+                <input class="form-control" formControlName="firstName" type="text" onfocus="this.placeholder = ''"
+                  onblur="this.placeholder = 'Enter your name'" placeholder='First Name'>
+              </div>
+              <div class="text-danger"
+                *ngIf="signupForm.controls['firstName'].invalid && (signupForm.controls['firstName'].touched || signupForm.controls['firstName'].dirty)">
+                <div *ngIf="signupForm.controls['firstName'].errors?.['required']">First name is required</div>
+                <div *ngIf="signupForm.controls['firstName'].errors?.['minlength']">First name must have at least 3
+                  chars</div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <input class="form-control" formControlName="lastName" type="text" onfocus="this.placeholder = ''"
+                  onblur="this.placeholder = 'Enter your name'" placeholder='Last Name'>
+              </div>
+              <div class="text-danger"
+                *ngIf="signupForm.controls['lastName'].invalid && (signupForm.controls['lastName'].touched || signupForm.controls['lastName'].dirty)">
+                <div *ngIf="signupForm.controls['lastName'].errors?.['required']">Last name is required</div>
+                <div *ngIf="signupForm.controls['lastName'].errors?.['minlength']">Last name must have at least 3 chars
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <input class="form-control" formControlName="email" type="email" onfocus="this.placeholder = ''"
+                  onblur="this.placeholder = 'Enter email address'" placeholder='Email'>
+              </div>
+              <div class="text-danger"
+                *ngIf="signupForm.controls['email'].invalid && (signupForm.controls['email'].touched || signupForm.controls['email'].dirty)">
+                <div *ngIf="signupForm.controls['email'].errors?.['required']">Email is required</div>
+                <div *ngIf="signupForm.controls['email'].errors?.['email']">Email must be a valid email address</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-group">
+                <input class="form-control" formControlName="pwd" type="password" onfocus="this.placeholder = ''"
+                  onblur="this.placeholder = 'Enter Subject'" placeholder='Password'>
+              </div>
+              <div class="text-danger"
+                *ngIf="signupForm.controls['pwd'].invalid && (signupForm.controls['pwd'].touched || signupForm.controls['pwd'].dirty)">
+                <div *ngIf="signupForm.controls['pwd'].errors?.['required']">Password is required</div>
+                <div *ngIf="signupForm.controls['pwd'].errors?.['minlength']">Password must have at least 6 chars</div>
+                <div *ngIf="signupForm.controls['pwd'].errors?.['maxlength']">Password must have at most 8 chars</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group mt-3">
+            <button type="submit" (click)="signup()" class="button button-contactForm btn_4">Sign Up</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-4">
+        <div class="media contact-info">
+          <span class="contact-info__icon"><i class="ti-home"></i></span>
+          <div class="media-body">
+            <h3>Buttonwood, California.</h3>
+            <p>Rosemead, CA 91770</p>
+          </div>
+        </div>
+        <div class="media contact-info">
+          <span class="contact-info__icon"><i class="ti-tablet"></i></span>
+          <div class="media-body">
+            <h3>00 (440) 9865 562</h3>
+            <p>Mon to Fri 9am to 6pm</p>
+          </div>
+        </div>
+        <div class="media contact-info">
+          <span class="contact-info__icon"><i class="ti-email"></i></span>
+          <div class="media-body">
+            <h3>support"&#64;"colorlib.com</h3>
+            <p>Send us your query anytime!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================ contact section end ================= -->
